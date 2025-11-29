@@ -1,0 +1,30 @@
+{% load static %}
+
+<!doctype html>
+<html>
+  <link rel="stylesheet" href="{% static 'libraryapp/style.css' %}">
+<body>
+  <h1>User Dashboard</h1>
+  <p><a href="{% url 'librarian-dashboard' %}">Librarian Dashboard (for librarians)</a></p>
+  <table border="1">
+    <tr><th>Title</th><th>Author</th><th>Category</th><th>Status</th><th>Action</th></tr>
+    {% for book in books %}
+      <tr>
+        <td>{{ book.title }}</td>
+        <td>{{ book.author }}</td>
+        <td>{{ book.category.name }}</td>
+        <td>{% if book.status == "borrowed" %}Borrowed{% else %}Available{% endif %}</td>
+        <td>
+          {% if book.status == "" %}
+            <a href="{% url 'borrow-book' book.id %}">Borrow</a>
+          {% elif book.borrowed_by == request.user %}
+            <a href="{% url 'return-book' book.id %}">Return</a>
+          {% else %}
+            Not available
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+  </table>
+</body>
+</html>

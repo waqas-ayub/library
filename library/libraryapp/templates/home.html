@@ -1,0 +1,239 @@
+/* Color system */
+:root {
+    --primary: #5c6bf2;
+    --primary-dark: #3d4bcc;
+    --accent: #ff9f43;
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --text: #1f2a37;
+    --muted: #687385;
+    --shadow: 0 15px 40px rgba(92, 107, 242, 0.15);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* Layout */
+.page {
+    width: min(1100px, 92%);
+    margin: 40px auto;
+}
+
+/* Top banner */
+.hero {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: #fff;
+    padding: 40px 36px;
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+}
+
+.hero h1 {
+    font-size: 2.4rem;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    font-size: 1.05rem;
+    opacity: 0.85;
+}
+
+/* Cards & sections */
+.card {
+    background: var(--card);
+    border-radius: 18px;
+    padding: 28px 32px;
+    margin-top: 32px;
+    box-shadow: var(--shadow);
+}
+
+.card + .card {
+    margin-top: 28px;
+}
+
+.card h2 {
+    font-size: 1.4rem;
+    margin-bottom: 18px;
+    color: var(--primary-dark);
+}
+
+/* Buttons */
+button,
+.button {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 12px 26px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+button:hover,
+.button:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.button.secondary {
+    background: var(--accent);
+}
+
+.button.secondary:hover {
+    background: #fc7c01;
+}
+
+/* Tables */
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+table th,
+table td {
+    padding: 14px 18px;
+    text-align: left;
+}
+
+table th {
+    background: rgba(92, 107, 242, 0.1);
+    color: var(--primary-dark);
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+}
+
+table tr:nth-child(even) {
+    background: #f9f9ff;
+}
+
+/* Forms */
+form {
+    display: grid;
+    gap: 14px;
+}
+
+label {
+    font-weight: 600;
+    color: var(--muted);
+}
+
+input,
+select,
+textarea {
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(31, 42, 55, 0.15);
+    background: #fdfdff;
+    transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(92, 107, 242, 0.2);
+    outline: none;
+}
+
+/* Utility */
+.flex-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.badge {
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    background: rgba(92, 107, 242, 0.1);
+    color: var(--primary-dark);
+}
+
+/* Links */
+a {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    .page {
+        width: 94%;
+        margin: 24px auto;
+    }
+
+    .hero {
+        padding: 28px 22px;
+    }
+
+    .flex-between {
+        flex-direction: column;
+        gap: 14px;
+        align-items: flex-start;
+    }
+
+    table th,
+    table td {
+        padding: 10px 12px;
+        font-size: 0.9rem;
+    }
+}
+```
+
+How to integrate:
+
+- Wrap each template body in a `.page` div and add a `.hero` block for welcome text. For example in `home.html`:
+
+```home.html
+<code_block_to_apply_changes_from>
+<div class="page">
+    <section class="hero">
+        <h1>Welcome to Library</h1>
+        <p>Your central dashboard for books and members.</p>
+        {% if user.is_authenticated %}
+            <a class="button secondary" href="/admin/">Open Admin</a>
+        {% endif %}
+    </section>
+
+    <div class="card">
+        <h2>Account</h2>
+        ...
+    </div>
+</div>
+```
+
+- For tables list books, wrap in `.card` and `.table-wrapper`.
+- Use `.button` classes on anchor buttons; add `.secondary` for accent actions.
+- Use `.badge` spans to highlight status (e.g., available/issued).
+- Ensure every template still loads `{% static 'libraryapp/style.css' %}`; the new rules will cover all pages without further changes.
+
+Once you paste the CSS and adjust markup with the suggested classes, reload pages to see the updated look. Let me know if you need help tailoring specific templates; when you switch to agent mode I can apply the edits directly.

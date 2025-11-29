@@ -1,0 +1,23 @@
+{% load static %}
+
+<!doctype html>
+<html>
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+
+<body>
+  <h1>Add Book</h1>
+  <form method="post">{% csrf_token %}
+    <p>Title: <input name="title"></p>
+    <p>Author: <input name="author"></p>
+    <p>Category:
+      <select name="category">
+        {% for c in categories %}
+          <option value="{{ c.id }}">{{ c.name }}</option>
+        {% endfor %}
+      </select>
+    </p>
+    <button type="submit">Add</button>
+  </form>
+  <p><a href="{% url 'librarian-dashboard' %}">Back</a></p>
+</body>
+</html>

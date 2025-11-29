@@ -1,0 +1,22 @@
+{% load static %}
+
+<!doctype html>
+<html>
+  <link rel="stylesheet" href="{% static 'libraryapp/style.css' %}">
+<body>
+  <h1>Update Book</h1>
+  <form method="post">{% csrf_token %}
+    <p>Title: <input name="title" value="{{ book.title }}"></p>
+    <p>Author: <input name="author" value="{{ book.author }}"></p>
+    <p>Category:
+      <select name="category">
+        {% for c in categories %}
+          <option value="{{ c.id }}" {% if book.category.id == c.id %}selected{% endif %}>{{ c.name }}</option>
+        {% endfor %}
+      </select>
+    </p>
+    <button type="submit">Save</button>
+  </form>
+  <p><a href="{% url 'librarian-dashboard' %}">Back</a></p>
+</body>
+</html>
